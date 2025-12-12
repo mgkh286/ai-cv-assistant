@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>TalentAI CV Assistant | مساعد السيرة الذاتية الذكي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-mark">
+          <i class="fa-solid fa-circle-nodes"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">TalentAI CV Assistant</span>
+          <span class="logo-sub">مساعد السيرة الذاتية الذكي – نموذج أولي</span>
+        </div>
+      </div>
+      <div class="header-note">
+        <i class="fa-solid fa-flask"></i>
+        <span>Prototype · يعمل محليًا لأغراض العرض</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container layout">
+      <!-- لوحة تعريف -->
+      <section class="panel panel-info">
+        <h1>منطقة تجريبية لمساعد السيرة الذاتية</h1>
+        <p>
+          هذه الصفحة نموذج أولي يوضح كيف يمكن للمنصة تحليل السيرة الذاتية تلقائيًا وتقديم ملاحظات، بالإضافة
+          إلى توليد سيرة ذاتية احترافية متوافقة مع أنظمة ATS.
+        </p>
+
+        <div class="info-badges">
+          <span><i class="fa-solid fa-robot"></i> تحليل تلقائي</span>
+          <span><i class="fa-solid fa-file-circle-check"></i> توافق مع ATS</span>
+          <span><i class="fa-solid fa-language"></i> عربي / إنجليزي</span>
+        </div>
+
+        <div class="info-card">
+          <h2>كيف يعمل هذا النموذج؟</h2>
+          <ol>
+            <li>
+              <strong>تحليل السيرة الذاتية:</strong> ارفع ملف PDF أو DOCX، وسيتم قراءة النص وإعطاء تقرير مبسط + درجة ATS.
+            </li>
+            <li>
+              <strong>مولّد سيرة ذاتية:</strong> أدخل بياناتك الأساسية، وسيتم توليد نص سيرة ذاتية منسّق يمكنك نسخه
+              أو تحميله كملف PDF واستخدامه في ملف Word أو منصات التوظيف.
+            </li>
+          </ol>
+          <p class="hint">
+            يمكن استبدال منطق التحليل في الباك-إند بنموذج ذكاء اصطناعي متقدم في النسخة المستقبلية من المنصة.
+          </p>
+        </div>
+      </section>
+
+      <!-- لوحة التفاعل -->
+      <section class="panel panel-actions">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="analyze">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            تحليل السيرة الذاتية
+          </button>
+          <button class="tab-button" data-tab="generate">
+            <i class="fa-solid fa-file-pen"></i>
+            إنشاء سيرة ذاتية ATS
+          </button>
+        </div>
+
+        <!-- تبويب تحليل السيرة -->
+        <div class="tab-content active" id="tab-analyze">
+          <form id="analyzeForm" class="form-block">
+            <label class="file-label">
+              <span><i class="fa-solid fa-upload"></i> اختر ملف السيرة الذاتية (PDF / DOCX)</span>
+              <input type="file" id="cvFile" name="cv_file" accept=".pdf,.doc,.docx,.txt" />
+            </label>
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              تحليل السيرة الذاتية
+            </button>
+            <p class="form-note">
+              يتم التحليل محليًا في هذا النموذج، ويمكن لاحقًا ربطه بنموذج ذكاء اصطناعي سحابي لتحليل أعمق.
+            </p>
+          </form>
+
+          <div id="analyzeResult" class="result-box hidden">
+            <h3><i class="fa-solid fa-chart-line"></i> نتيجة التحليل</h3>
+            <p><strong>عدد الكلمات:</strong> <span id="wordCount">-</span></p>
+            <p><strong>درجة توافق ATS (تجريبية):</strong> <span id="atsScore">-</span> / 100</p>
+
+            <div class="result-section">
+              <h4>الأقسام التي تم التعرف عليها:</h4>
+              <ul id="sectionsList"></ul>
+            </div>
+
+            <div class="result-section">
+              <h4>الملاحظات:</h4>
+              <ul id="issuesList"></ul>
+            </div>
+
+            <div class="result-section">
+              <h4>اقتراحات تحسين:</h4>
+              <ul id="suggestionsList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب إنشاء السيرة -->
+        <div class="tab-content" id="tab-generate">
+          <form id="generateForm" class="form-block">
+            <div class="field-grid">
+              <label>
+                الاسم / Name
+                <input type="text" id="name" placeholder="مثال: فاطمة الأسمري" />
+              </label>
+              <label>
+                المسمى الوظيفي / Title
+                <input type="text" id="title" placeholder="مثال: أخصائية موارد بشرية" />
+              </label>
+            </div>
+
+            <label>
+              ملخص مهني (Professional Summary)
+              <textarea id="summary" rows="3" placeholder="اكتب ملخصًا قصيرًا عن خبراتك ومهاراتك الأساسية."></textarea>
+            </label>
+
+            <label>
+              الخبرات العملية (Experience)
+              <textarea id="experience" rows="4" placeholder="- المسمى الوظيفي، الشركة، الفترة، أهم الإنجازات..."></textarea>
+            </label>
+
+            <label>
+              التعليم (Education)
+              <textarea id="education" rows="3" placeholder="- الدرجة العلمية، الجامعة، سنة التخرج..."></textarea>
+            </label>
+
+            <label>
+              المهارات (Skills) – مفصولة بفواصل
+              <input type="text" id="skills" placeholder="Project Management, Communication, Leadership, ..." />
+            </label>
+
+            <label>
+              اللغات (Languages) – مفصولة بفواصل
+              <input type="text" id="languages" placeholder="Arabic (Native), English (Fluent)" />
+            </label>
+
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-file-circle-check"></i>
+              توليد سيرة ذاتية متوافقة مع ATS
+            </button>
+          </form>
+
+          <div id="generatedCvWrapper" class="result-box hidden">
+            <div class="result-header">
+              <h3><i class="fa-solid fa-file-alt"></i> السيرة الذاتية المولّدة (نص جاهز للنسخ)</h3>
+              <div style="display:flex; gap:0.5rem;">
+                <button id="copyCvBtn" class="btn-secondary small">
+                  <i class="fa-solid fa-copy"></i> نسخ النص
+                </button>
+                <button id="downloadPdfBtn" class="btn-secondary small">
+                  <i class="fa-solid fa-file-pdf"></i> تحميل PDF
+                </button>
+              </div>
+            </div>
+            <pre id="generatedCv" class="cv-output"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> TalentAI CV Assistant – Prototype</span>
+      <span>يمكن تطوير هذا النموذج ليتكامل مع نماذج ذكاء اصطناعي حقيقية وتحليل متقدم للسير الذاتية.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

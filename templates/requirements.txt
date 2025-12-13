@@ -1,0 +1,6 @@
+Flask
+gunicorn
+pdfplumber
+python-docx
+reportlab
+git commit -m "Add requirements.txt"

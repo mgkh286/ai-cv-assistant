@@ -7,6 +7,8 @@ from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+import os  # ✅ إضافة بسيطة لدعم Render PORT
+
 app = Flask(__name__)
 
 
@@ -238,4 +240,7 @@ def generate_cv_pdf():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # ✅ يدعم تشغيل Render تلقائيًا عبر PORT
+    port = int(os.environ.get("PORT", 5000))
+    # debug يبقى لك محليًا، وفي Render غالبًا ما راح ينفذ هذا السطر أصلاً لأن gunicorn يشغل app مباشرة
+    app.run(host="0.0.0.0", port=port, debug=True)
